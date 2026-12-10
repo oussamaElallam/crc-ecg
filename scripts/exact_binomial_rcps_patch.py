@@ -245,7 +245,13 @@ def make_guarded_exact(
             ),
         })
 
-        if n and ucb > info["alpha_target"] + 1e-12:
+        # Include-always (lambda = 1) has zero FNR by construction; it is
+        # vacuous rather than a failure of the UCB condition.
+        if (
+            n
+            and final_lam < 1.0 - 1e-15
+            and ucb > info["alpha_target"] + 1e-12
+        ):
             raise RuntimeError(
                 f"Guarded threshold unexpectedly failed the exact UCB "
                 f"condition for class {k}"
