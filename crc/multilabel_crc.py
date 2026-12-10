@@ -178,6 +178,7 @@ class MultiLabelCRC:
                 if n:
                     misses = int(np.count_nonzero(scores > lam))
                     ucb = self.exact_upper_bound(misses, n, delta)
+                vacuous = bool(vacuous or lam >= 1.0 - 1e-15)
                 if guard > minimal_lam:
                     status += " with conservative calibration safeguard"
 
@@ -337,12 +338,25 @@ class MultiLabelCRC:
 
 
 class LegacyHoeffdingCRC:
-    """Submitted-paper Hoeffding-plus-floor rule, for ablation only."""
+    """Submitted-paper Hoeffding-plus-floor rule, for ablation only.
 
-    def __init__(self, default_alpha: float = 0.10, confidence: float = 0.95) -> None:
+    Matches the notebook implementation, including the practical
+    feasibility gate: classes with fewer than ``min_feasible`` calibration
+    positives are always included. Its thresholds are the conservative
+    reference ("guard") thresholds of the published operating point.
+    """
+
+    compute_metrics = staticmethod(MultiLabelCRC.compute_metrics)
+    bootstrap_ci = staticmethod(MultiLabelCRC.bootstrap_ci)
+
+    def __init__(self, default_alpha: float = 0.10, confidence: float = 0.95,
+                 min_feasible: int = 30) -> None:
+        if min_feasible < 2:
+            raise ValueError("min_feasible must be at least 2")
         self.default_alpha = default_alpha
         self.confidence = confidence
         self.delta = 1.0 - confidence
+        self.min_feasible = int(min_feasible)
         self.lambdas: Dict[int, float] = {}
         self.calibration_info: Dict[int, Dict] = {}
 
@@ -358,11 +372,12 @@ class LegacyHoeffdingCRC:
             pos = labels[:, k] == 1
             n = int(pos.sum())
             alpha = float((class_alphas or {}).get(k, self.default_alpha))
-            if n < 2:
+            if n < self.min_feasible:
                 self.lambdas[k] = 1.0
                 self.calibration_info[k] = {
                     "n_cal": n, "alpha_target": alpha, "threshold": 1.0,
                     "floor_active": False, "guarantee_valid": False,
+                    "status": f"infeasible: n_pos < {self.min_feasible}",
                 }
                 continue
             correction = float(np.sqrt(np.log(1.0 / self.delta) / (2.0 * n)))
