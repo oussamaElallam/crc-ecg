@@ -1,0 +1,895 @@
+{
+  "meta": {
+    "date": "2026-12-10",
+    "method": "exact-binomial monotone UCB RCPS",
+    "training_reused": true,
+    "test_set_not_used_for_threshold_selection": true,
+    "family_size": 9,
+    "family_delta": 0.005555555555555556
+  },
+  "per_class_95": {
+    "ptbxl": {
+      "calibration": {
+        "0": {
+          "n_cal": 777,
+          "alpha_target": 0.1,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.892541691660881,
+          "probability_threshold": 0.10745830833911896,
+          "calibration_misses": 63,
+          "calibration_fnr": 0.08108108108108109,
+          "exact_ucb": 0.09904399558871024,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "1": {
+          "n_cal": 384,
+          "alpha_target": 0.15,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.9246531203389168,
+          "probability_threshold": 0.07534687966108322,
+          "calibration_misses": 45,
+          "calibration_fnr": 0.1171875,
+          "exact_ucb": 0.1477189805429638,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "2": {
+          "n_cal": 744,
+          "alpha_target": 0.05,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.9467594884335995,
+          "probability_threshold": 0.05324051156640053,
+          "calibration_misses": 27,
+          "calibration_fnr": 0.036290322580645164,
+          "exact_ucb": 0.049700336626346577,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "3": {
+          "n_cal": 1422,
+          "alpha_target": 0.15,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.36730021238327026,
+          "probability_threshold": 0.6326997876167297,
+          "calibration_misses": 190,
+          "calibration_fnr": 0.13361462728551335,
+          "exact_ucb": 0.14936982448328218,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "4": {
+          "n_cal": 761,
+          "alpha_target": 0.05,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.919141449034214,
+          "probability_threshold": 0.08085855096578598,
+          "calibration_misses": 27,
+          "calibration_fnr": 0.035479632063074903,
+          "exact_ucb": 0.04859765696381941,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        }
+      },
+      "metrics": {
+        "class_fnr": {
+          "CD": 0.10195530726256985,
+          "HYP": 0.10739856801909309,
+          "MI": 0.0472255017709563,
+          "NORM": 0.14326241134751772,
+          "STTC": 0.03761348897535666
+        },
+        "class_fpr": {
+          "CD": 0.32151490733279614,
+          "HYP": 0.24037423533645197,
+          "MI": 0.41556784347086345,
+          "NORM": 0.1029082774049217,
+          "STTC": 0.33168520807581375
+        },
+        "class_tpr": {
+          "CD": 0.8980446927374302,
+          "HYP": 0.8926014319809069,
+          "MI": 0.9527744982290437,
+          "NORM": 0.8567375886524823,
+          "STTC": 0.9623865110246433
+        },
+        "class_set_pct": {
+          "CD": 0.45059412132582866,
+          "HYP": 0.3258286429018136,
+          "MI": 0.557848655409631,
+          "NORM": 0.4352720450281426,
+          "STTC": 0.483739837398374
+        },
+        "mean_set_size": 2.2532833020637897,
+        "median_set_size": 2.0,
+        "joint_coverage": 0.8808630393996247,
+        "macro_class_coverage": 0.9125089445249012,
+        "marginal_coverage": 0.9125089445249012
+      },
+      "empirical_targets_met": 3,
+      "target_count": 4,
+      "nonvacuous_guarantees": 4
+    },
+    "chapman": {
+      "calibration": {
+        "0": {
+          "n_cal": 1092,
+          "alpha_target": 0.15,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.0030826330184936523,
+          "probability_threshold": 0.9969173669815063,
+          "calibration_misses": 144,
+          "calibration_fnr": 0.13186813186813187,
+          "exact_ucb": 0.1499060228508492,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "1": {
+          "n_cal": 334,
+          "alpha_target": 0.05,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.8157276958227158,
+          "probability_threshold": 0.18427230417728424,
+          "calibration_misses": 9,
+          "calibration_fnr": 0.02694610778443114,
+          "exact_ucb": 0.04654989151222772,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "2": {
+          "n_cal": 157,
+          "alpha_target": 0.1,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.9798920378088951,
+          "probability_threshold": 0.02010796219110489,
+          "calibration_misses": 9,
+          "calibration_fnr": 0.05732484076433121,
+          "exact_ucb": 0.09789955228227833,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "3": {
+          "n_cal": 74,
+          "alpha_target": 0.1,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.9896507458761334,
+          "probability_threshold": 0.010349254123866558,
+          "calibration_misses": 2,
+          "calibration_fnr": 0.02702702702702703,
+          "exact_ucb": 0.08264214420941249,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "4": {
+          "n_cal": 213,
+          "alpha_target": 0.05,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.9921690141782165,
+          "probability_threshold": 0.007830985821783543,
+          "calibration_misses": 5,
+          "calibration_fnr": 0.023474178403755867,
+          "exact_ucb": 0.048720417382372525,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "5": {
+          "n_cal": 323,
+          "alpha_target": 0.15,
+          "delta": 0.050000000000000044,
+          "confidence": 0.95,
+          "threshold": 0.8788779899477959,
+          "probability_threshold": 0.12112201005220413,
+          "calibration_misses": 37,
+          "calibration_fnr": 0.11455108359133127,
+          "exact_ucb": 0.1479307145916179,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        }
+      },
+      "metrics": {
+        "class_fnr": {
+          "Normal": 0.1399817017383349,
+          "AF": 0.0239520958083832,
+          "CD": 0.03289473684210531,
+          "PAC_PVC": 0.051948051948051965,
+          "ST": 0.01777777777777778,
+          "Other": 0.0984126984126984
+        },
+        "class_fpr": {
+          "Normal": 0.0026666666666666666,
+          "AF": 0.05291005291005291,
+          "CD": 0.3305471124620061,
+          "PAC_PVC": 0.6721782890007189,
+          "ST": 0.8809332260659695,
+          "Other": 0.4371205550737207
+        },
+        "class_tpr": {
+          "Normal": 0.8600182982616651,
+          "AF": 0.9760479041916168,
+          "CD": 0.9671052631578947,
+          "PAC_PVC": 0.948051948051948,
+          "ST": 0.9822222222222222,
+          "Other": 0.9015873015873016
+        },
+        "class_set_pct": {
+          "Normal": 0.6410081743869209,
+          "AF": 0.26294277929155313,
+          "CD": 0.39645776566757496,
+          "PAC_PVC": 0.6866485013623979,
+          "ST": 0.896457765667575,
+          "Other": 0.5367847411444142
+        },
+        "mean_set_size": 3.420299727520436,
+        "median_set_size": 4.0,
+        "joint_coverage": 0.8630790190735694,
+        "macro_class_coverage": 0.9391721562454415,
+        "marginal_coverage": 0.9391721562454415
+      },
+      "empirical_targets_met": 5,
+      "target_count": 5,
+      "nonvacuous_guarantees": 5
+    },
+    "combined_empirical_targets_met": 8,
+    "combined_nonvacuous_guarantees": 9
+  },
+  "simultaneous_95_bonferroni": {
+    "ptbxl": {
+      "calibration": {
+        "0": {
+          "n_cal": 777,
+          "alpha_target": 0.1,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9054218158125877,
+          "probability_threshold": 0.09457818418741226,
+          "calibration_misses": 56,
+          "calibration_fnr": 0.07207207207207207,
+          "exact_ucb": 0.09892644263012337,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "1": {
+          "n_cal": 384,
+          "alpha_target": 0.15,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.931663267314434,
+          "probability_threshold": 0.06833673268556595,
+          "calibration_misses": 40,
+          "calibration_fnr": 0.10416666666666667,
+          "exact_ucb": 0.14995923093660068,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "2": {
+          "n_cal": 744,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9522523693740368,
+          "probability_threshold": 0.04774763062596321,
+          "calibration_misses": 22,
+          "calibration_fnr": 0.02956989247311828,
+          "exact_ucb": 0.04920084192426476,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "3": {
+          "n_cal": 1422,
+          "alpha_target": 0.15,
+          "delta": 0.05,
+          "confidence": 0.95,
+          "threshold": 0.36730021238327026,
+          "probability_threshold": 0.6326997876167297,
+          "calibration_misses": 190,
+          "calibration_fnr": 0.13361462728551335,
+          "exact_ucb": 0.14936982448328218,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "4": {
+          "n_cal": 761,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9362504929304123,
+          "probability_threshold": 0.06374950706958771,
+          "calibration_misses": 23,
+          "calibration_fnr": 0.030223390275952694,
+          "exact_ucb": 0.04974641502294358,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        }
+      },
+      "metrics": {
+        "class_fnr": {
+          "CD": 0.08519553072625696,
+          "HYP": 0.1050119331742243,
+          "MI": 0.04132231404958675,
+          "NORM": 0.14326241134751772,
+          "STTC": 0.02853437094682232
+        },
+        "class_fpr": {
+          "CD": 0.36099919419822724,
+          "HYP": 0.25620726880172723,
+          "MI": 0.43598468736707785,
+          "NORM": 0.1029082774049217,
+          "STTC": 0.3724763081994232
+        },
+        "class_tpr": {
+          "CD": 0.914804469273743,
+          "HYP": 0.8949880668257757,
+          "MI": 0.9586776859504132,
+          "NORM": 0.8567375886524823,
+          "STTC": 0.9714656290531777
+        },
+        "class_set_pct": {
+          "CD": 0.4849906191369606,
+          "HYP": 0.33989993746091307,
+          "MI": 0.5744215134459036,
+          "NORM": 0.4352720450281426,
+          "STTC": 0.5168855534709194
+        },
+        "mean_set_size": 2.351469668542839,
+        "median_set_size": 2.0,
+        "joint_coverage": 0.8880550343964978,
+        "macro_class_coverage": 0.9193346879511184,
+        "marginal_coverage": 0.9193346879511184
+      },
+      "empirical_targets_met": 4,
+      "target_count": 4,
+      "nonvacuous_guarantees": 4
+    },
+    "chapman": {
+      "calibration": {
+        "0": {
+          "n_cal": 1092,
+          "alpha_target": 0.15,
+          "delta": 0.05,
+          "confidence": 0.95,
+          "threshold": 0.0030826330184936523,
+          "probability_threshold": 0.9969173669815063,
+          "calibration_misses": 144,
+          "calibration_fnr": 0.13186813186813187,
+          "exact_ucb": 0.1499060228508492,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "1": {
+          "n_cal": 334,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.871239960193634,
+          "probability_threshold": 0.12876003980636597,
+          "calibration_misses": 6,
+          "calibration_fnr": 0.017964071856287425,
+          "exact_ucb": 0.045740976405951775,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "2": {
+          "n_cal": 157,
+          "alpha_target": 0.1,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9854818135499954,
+          "probability_threshold": 0.014518186450004578,
+          "calibration_misses": 6,
+          "calibration_fnr": 0.03821656050955414,
+          "exact_ucb": 0.0957527208700485,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "3": {
+          "n_cal": 74,
+          "alpha_target": 0.1,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9948588600382209,
+          "probability_threshold": 0.005141139961779118,
+          "calibration_misses": 1,
+          "calibration_fnr": 0.013513513513513514,
+          "exact_ucb": 0.09468301171995643,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "4": {
+          "n_cal": 213,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9937125057913363,
+          "probability_threshold": 0.006287494208663702,
+          "calibration_misses": 3,
+          "calibration_fnr": 0.014084507042253521,
+          "exact_ucb": 0.04995187009849383,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        },
+        "5": {
+          "n_cal": 323,
+          "alpha_target": 0.15,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.8844863176345825,
+          "probability_threshold": 0.11551368236541748,
+          "calibration_misses": 32,
+          "calibration_fnr": 0.09907120743034056,
+          "exact_ucb": 0.14876801567204168,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "non-vacuous exact-binomial RCPS"
+        }
+      },
+      "metrics": {
+        "class_fnr": {
+          "Normal": 0.1399817017383349,
+          "AF": 0.014970059880239472,
+          "CD": 0.02631578947368418,
+          "PAC_PVC": 0.025974025974025983,
+          "ST": 0.013333333333333308,
+          "Other": 0.08571428571428574
+        },
+        "class_fpr": {
+          "Normal": 0.0026666666666666666,
+          "AF": 0.0582010582010582,
+          "CD": 0.3981762917933131,
+          "PAC_PVC": 0.8641265276779295,
+          "ST": 0.917135961383749,
+          "Other": 0.4492627927146574
+        },
+        "class_tpr": {
+          "Normal": 0.8600182982616651,
+          "AF": 0.9850299401197605,
+          "CD": 0.9736842105263158,
+          "PAC_PVC": 0.974025974025974,
+          "ST": 0.9866666666666667,
+          "Other": 0.9142857142857143
+        },
+        "class_set_pct": {
+          "Normal": 0.6410081743869209,
+          "AF": 0.26907356948228883,
+          "CD": 0.45776566757493187,
+          "PAC_PVC": 0.8698910081743869,
+          "ST": 0.9277929155313351,
+          "Other": 0.5490463215258855
+        },
+        "mean_set_size": 3.714577656675749,
+        "median_set_size": 4.0,
+        "joint_coverage": 0.8698910081743869,
+        "macro_class_coverage": 0.9489518006476828,
+        "marginal_coverage": 0.9489518006476828
+      },
+      "empirical_targets_met": 5,
+      "target_count": 5,
+      "nonvacuous_guarantees": 5
+    },
+    "combined_empirical_targets_met": 9,
+    "combined_nonvacuous_guarantees": 9
+  },
+  "simultaneous_95_guarded": {
+    "ptbxl": {
+      "calibration": {
+        "0": {
+          "n_cal": 777,
+          "alpha_target": 0.1,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9201537370681763,
+          "probability_threshold": 0.07984626293182373,
+          "calibration_misses": 42,
+          "calibration_fnr": 0.05405405405405406,
+          "exact_ucb": 0.0780992698108053,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.9201537370681763,
+          "exact_minimal_threshold": 0.9054218158125877
+        },
+        "1": {
+          "n_cal": 384,
+          "alpha_target": 0.15,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9495050311088562,
+          "probability_threshold": 0.0504949688911438,
+          "calibration_misses": 32,
+          "calibration_fnr": 0.08333333333333333,
+          "exact_ucb": 0.1256924534935212,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.9495050311088562,
+          "exact_minimal_threshold": 0.931663267314434
+        },
+        "2": {
+          "n_cal": 744,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.991144061088562,
+          "probability_threshold": 0.008855938911437988,
+          "calibration_misses": 2,
+          "calibration_fnr": 0.002688172043010753,
+          "exact_ucb": 0.012230222234744828,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.991144061088562,
+          "exact_minimal_threshold": 0.9522523693740368
+        },
+        "3": {
+          "n_cal": 1422,
+          "alpha_target": 0.15,
+          "delta": 0.05,
+          "confidence": 0.95,
+          "threshold": 0.42144662141799927,
+          "probability_threshold": 0.5785533785820007,
+          "calibration_misses": 166,
+          "calibration_fnr": 0.11673699015471167,
+          "exact_ucb": 0.13168636289514732,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.42144662141799927,
+          "exact_minimal_threshold": 0.36730021238327026
+        },
+        "4": {
+          "n_cal": 761,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9963338375091553,
+          "probability_threshold": 0.0036661624908447266,
+          "calibration_misses": 3,
+          "calibration_fnr": 0.003942181340341655,
+          "exact_ucb": 0.014167769667109274,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.9963338375091553,
+          "exact_minimal_threshold": 0.9362504929304123
+        }
+      },
+      "metrics": {
+        "class_fnr": {
+          "CD": 0.07402234636871508,
+          "HYP": 0.08591885441527447,
+          "MI": 0.0011806375442738881,
+          "NORM": 0.12056737588652477,
+          "STTC": 0.005188067444876765
+        },
+        "class_fpr": {
+          "CD": 0.4218372280419017,
+          "HYP": 0.3047858942065491,
+          "MI": 0.7430880476393025,
+          "NORM": 0.12304250559284116,
+          "STTC": 0.746188710341986
+        },
+        "class_tpr": {
+          "CD": 0.9259776536312849,
+          "HYP": 0.9140811455847255,
+          "MI": 0.9988193624557261,
+          "NORM": 0.8794326241134752,
+          "STTC": 0.9948119325551232
+        },
+        "class_set_pct": {
+          "CD": 0.5347091932457786,
+          "HYP": 0.38461538461538464,
+          "MI": 0.8108192620387742,
+          "NORM": 0.45653533458411505,
+          "STTC": 0.8061288305190745
+        },
+        "mean_set_size": 2.992808005003127,
+        "median_set_size": 3.0,
+        "joint_coverage": 0.9183864915572233,
+        "macro_class_coverage": 0.942624543668067,
+        "marginal_coverage": 0.942624543668067
+      },
+      "empirical_targets_met": 4,
+      "target_count": 4
+    },
+    "chapman": {
+      "calibration": {
+        "0": {
+          "n_cal": 1092,
+          "alpha_target": 0.15,
+          "delta": 0.05,
+          "confidence": 0.95,
+          "threshold": 0.00524889724329114,
+          "probability_threshold": 0.9947511027567089,
+          "calibration_misses": 122,
+          "calibration_fnr": 0.11172161172161173,
+          "exact_ucb": 0.1286440193954484,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.00524889724329114,
+          "exact_minimal_threshold": 0.0030826330184936523
+        },
+        "1": {
+          "n_cal": 334,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.998116672039032,
+          "probability_threshold": 0.0018833279609680176,
+          "calibration_misses": 0,
+          "calibration_fnr": 0.0,
+          "exact_ucb": 0.015427532324171463,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.998116672039032,
+          "exact_minimal_threshold": 0.871239960193634
+        },
+        "2": {
+          "n_cal": 157,
+          "alpha_target": 0.1,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.997130274772644,
+          "probability_threshold": 0.002869725227355957,
+          "calibration_misses": 0,
+          "calibration_fnr": 0.0,
+          "exact_ucb": 0.032535123683401085,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.997130274772644,
+          "exact_minimal_threshold": 0.9854818135499954
+        },
+        "3": {
+          "n_cal": 74,
+          "alpha_target": 0.1,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9957742691040039,
+          "probability_threshold": 0.004225730895996094,
+          "calibration_misses": 0,
+          "calibration_fnr": 0.0,
+          "exact_ucb": 0.0677694210416235,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.9957742691040039,
+          "exact_minimal_threshold": 0.9948588600382209
+        },
+        "4": {
+          "n_cal": 213,
+          "alpha_target": 0.05,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.9968424439430237,
+          "probability_threshold": 0.0031575560569763184,
+          "calibration_misses": 0,
+          "calibration_fnr": 0.0,
+          "exact_ucb": 0.024085285539622765,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.9968424439430237,
+          "exact_minimal_threshold": 0.9937125057913363
+        },
+        "5": {
+          "n_cal": 323,
+          "alpha_target": 0.15,
+          "delta": 0.005555555555555556,
+          "confidence": 0.9944444444444445,
+          "threshold": 0.8932493925094604,
+          "probability_threshold": 0.10675060749053955,
+          "calibration_misses": 25,
+          "calibration_fnr": 0.07739938080495357,
+          "exact_ucb": 0.12307400801963965,
+          "feasible": true,
+          "vacuous": false,
+          "guarantee_valid": true,
+          "status": "exact-binomial RCPS with pre-specified legacy safeguard",
+          "legacy_safeguard_applied": true,
+          "legacy_threshold": 0.8932493925094604,
+          "exact_minimal_threshold": 0.8844863176345825
+        }
+      },
+      "metrics": {
+        "class_fnr": {
+          "Normal": 0.11344922232387922,
+          "AF": 0.0,
+          "CD": 0.0,
+          "PAC_PVC": 0.025974025974025983,
+          "ST": 0.004444444444444473,
+          "Other": 0.08253968253968258
+        },
+        "class_fpr": {
+          "Normal": 0.0026666666666666666,
+          "AF": 0.19223985890652556,
+          "CD": 0.7993920972644377,
+          "PAC_PVC": 0.8957584471603163,
+          "ST": 0.9806918744971842,
+          "Other": 0.47007805724197743
+        },
+        "class_tpr": {
+          "Normal": 0.8865507776761208,
+          "AF": 1.0,
+          "CD": 1.0,
+          "PAC_PVC": 0.974025974025974,
+          "ST": 0.9955555555555555,
+          "Other": 0.9174603174603174
+        },
+        "class_set_pct": {
+          "Normal": 0.6607629427792916,
+          "AF": 0.3760217983651226,
+          "CD": 0.8201634877384196,
+          "PAC_PVC": 0.8998637602179836,
+          "ST": 0.9829700272479565,
+          "Other": 0.5660762942779292
+        },
+        "mean_set_size": 4.305858310626703,
+        "median_set_size": 5.0,
+        "joint_coverage": 0.896457765667575,
+        "macro_class_coverage": 0.9622654374529946,
+        "marginal_coverage": 0.9622654374529946
+      },
+      "empirical_targets_met": 5,
+      "target_count": 5
+    },
+    "combined_empirical_targets_met": 9,
+    "combined_nonvacuous_guarantees": 9
+  },
+  "distribution_shift": {
+    "per_class_exact": {
+      "class_fnr": {
+        "CD": 0.125,
+        "STTC": 0.15111111111111108,
+        "NORM": 0.3769441903019213
+      },
+      "class_fpr": {
+        "CD": 0.31534954407294835,
+        "STTC": 0.4489139179404666,
+        "NORM": 0.09333333333333334
+      },
+      "class_tpr": {
+        "CD": 0.875,
+        "STTC": 0.8488888888888889,
+        "NORM": 0.6230558096980787
+      },
+      "class_set_pct": {
+        "CD": 0.37329700272479566,
+        "STTC": 0.5102179836512262,
+        "NORM": 0.4877384196185286
+      },
+      "mean_set_size": 1.3712534059945505,
+      "median_set_size": 1.0,
+      "joint_coverage": 0.694141689373297,
+      "macro_class_coverage": 0.7823148995289891,
+      "marginal_coverage": 0.7823148995289891
+    },
+    "simultaneous_exact": {
+      "class_fnr": {
+        "CD": 0.11842105263157898,
+        "STTC": 0.1333333333333333,
+        "NORM": 0.3769441903019213
+      },
+      "class_fpr": {
+        "CD": 0.34194528875379937,
+        "STTC": 0.47304907481898634,
+        "NORM": 0.09333333333333334
+      },
+      "class_tpr": {
+        "CD": 0.881578947368421,
+        "STTC": 0.8666666666666667,
+        "NORM": 0.6230558096980787
+      },
+      "class_set_pct": {
+        "CD": 0.3978201634877384,
+        "STTC": 0.5333787465940054,
+        "NORM": 0.4877384196185286
+      },
+      "mean_set_size": 1.4189373297002725,
+      "median_set_size": 1.0,
+      "joint_coverage": 0.6961852861035422,
+      "macro_class_coverage": 0.7904338079110556,
+      "marginal_coverage": 0.7904338079110556
+    },
+    "simultaneous_guarded": {
+      "class_fnr": {
+        "CD": 0.09868421052631582,
+        "STTC": 0.040000000000000036,
+        "NORM": 0.35956084172003655
+      },
+      "class_fpr": {
+        "CD": 0.3860182370820669,
+        "STTC": 0.7425583266291231,
+        "NORM": 0.112
+      },
+      "class_tpr": {
+        "CD": 0.9013157894736842,
+        "STTC": 0.96,
+        "NORM": 0.6404391582799634
+      },
+      "class_set_pct": {
+        "CD": 0.4393732970027248,
+        "STTC": 0.7758855585831063,
+        "NORM": 0.5054495912806539
+      },
+      "mean_set_size": 1.720708446866485,
+      "median_set_size": 2.0,
+      "joint_coverage": 0.717983651226158,
+      "macro_class_coverage": 0.8339183159178826,
+      "marginal_coverage": 0.8339183159178826
+    }
+  }
+}

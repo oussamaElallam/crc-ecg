@@ -1,0 +1,1644 @@
+{
+  "meta": {
+    "notebook": "multilabel_crc_ecg_VERIFICATION_CORRECTED.ipynb",
+    "paper": "Per-Class Conformal Risk Control for Multi-Label ECG Classification",
+    "date": "2026-12-10",
+    "revision": "patient-disjoint PTB-XL split, fitting-only normalization, correct cross-site preprocessing, explicit floor flags",
+    "seed": 42
+  },
+  "ptbxl": {
+    "classes": [
+      "CD",
+      "HYP",
+      "MI",
+      "NORM",
+      "STTC"
+    ],
+    "class_alphas": {
+      "CD": 0.1,
+      "HYP": 0.15,
+      "MI": 0.05,
+      "NORM": 0.15,
+      "STTC": 0.05
+    },
+    "n_total_retained": 21388,
+    "n_train": 15046,
+    "n_fit": 13541,
+    "n_validation": 1505,
+    "n_cal": 3144,
+    "n_test": 3198,
+    "patient_disjoint": true,
+    "normalization_source": "PTB-XL fitting partition only",
+    "avg_labels_per_sample": 1.298157845520853,
+    "multilabel_pct": 0.24050869646530765,
+    "macro_auroc": 0.9217583275907287,
+    "crc_metrics": {
+      "class_fnr": {
+        "CD": 0.07402234636871508,
+        "HYP": 0.08591885441527447,
+        "MI": 0.0011806375442738881,
+        "NORM": 0.12056737588652477,
+        "STTC": 0.005188067444876765
+      },
+      "class_fpr": {
+        "CD": 0.4218372280419017,
+        "HYP": 0.3047858942065491,
+        "MI": 0.7430880476393025,
+        "NORM": 0.12304250559284116,
+        "STTC": 0.746188710341986
+      },
+      "class_tpr": {
+        "CD": 0.9259776536312849,
+        "HYP": 0.9140811455847255,
+        "MI": 0.9988193624557261,
+        "NORM": 0.8794326241134752,
+        "STTC": 0.9948119325551232
+      },
+      "class_set_pct": {
+        "CD": 0.5347091932457786,
+        "HYP": 0.38461538461538464,
+        "MI": 0.8108192620387742,
+        "NORM": 0.45653533458411505,
+        "STTC": 0.8061288305190745
+      },
+      "mean_set_size": 2.992808005003127,
+      "median_set_size": 3.0,
+      "joint_coverage": 0.9183864915572233,
+      "macro_class_coverage": 0.942624543668067,
+      "marginal_coverage": 0.942624543668067
+    },
+    "crc_bootstrap_ci": {
+      "fnr": {
+        "CD": [
+          0.05675235224432329,
+          0.09557008657211273
+        ],
+        "HYP": [
+          0.06026028102477138,
+          0.11379064387241958
+        ],
+        "MI": [
+          0.0,
+          0.003744150676700133
+        ],
+        "NORM": [
+          0.10272182775325236,
+          0.14069424789811039
+        ],
+        "STTC": [
+          0.0012642225031606058,
+          0.011045953360768145
+        ]
+      },
+      "fpr": {
+        "CD": [
+          0.40248154816376874,
+          0.44126982715698126
+        ],
+        "HYP": [
+          0.2865829884397111,
+          0.3197772199956995
+        ],
+        "MI": [
+          0.7244496827523446,
+          0.76026173300446
+        ],
+        "NORM": [
+          0.10749524372735528,
+          0.14040036242596263
+        ],
+        "STTC": [
+          0.7273568790635517,
+          0.7632973281723943
+        ]
+      }
+    },
+    "crc_calibration_status": {
+      "CD": {
+        "feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "HYP": {
+        "feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "MI": {
+        "feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "NORM": {
+        "feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "STTC": {
+        "feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      }
+    },
+    "baselines": {
+      "threshold_0.5": {
+        "class_fnr": {
+          "CD": 0.39245810055865926,
+          "HYP": 0.6252983293556086,
+          "MI": 0.32821723730814645,
+          "NORM": 0.0957446808510638,
+          "STTC": 0.2996108949416343
+        },
+        "class_fpr": {
+          "CD": 0.023368251410153102,
+          "HYP": 0.015473191795609931,
+          "MI": 0.049766056997022544,
+          "NORM": 0.15268456375838926,
+          "STTC": 0.0634528224145035
+        },
+        "class_tpr": {
+          "CD": 0.6075418994413407,
+          "HYP": 0.3747016706443914,
+          "MI": 0.6717827626918536,
+          "NORM": 0.9042553191489362,
+          "STTC": 0.7003891050583657
+        },
+        "class_set_pct": {
+          "CD": 0.1541588492808005,
+          "HYP": 0.06253908692933083,
+          "MI": 0.21450906816760476,
+          "NORM": 0.48405253283302063,
+          "STTC": 0.217010631644778
+        },
+        "mean_set_size": 1.1322701688555348,
+        "median_set_size": 1.0,
+        "joint_coverage": 0.6747967479674797,
+        "macro_class_coverage": 0.6517341513969775,
+        "marginal_coverage": 0.6517341513969775
+      },
+      "threshold_0.3": {
+        "class_fnr": {
+          "CD": 0.2793296089385475,
+          "HYP": 0.45584725536992843,
+          "MI": 0.20543093270365997,
+          "NORM": 0.051063829787234005,
+          "STTC": 0.13359273670557714
+        },
+        "class_fpr": {
+          "CD": 0.07614826752618856,
+          "HYP": 0.050017992083483266,
+          "MI": 0.11356869417269247,
+          "NORM": 0.22706935123042504,
+          "STTC": 0.13391017717346518
+        },
+        "class_tpr": {
+          "CD": 0.7206703910614525,
+          "HYP": 0.5441527446300716,
+          "MI": 0.79456906729634,
+          "NORM": 0.948936170212766,
+          "STTC": 0.8664072632944229
+        },
+        "class_set_pct": {
+          "CD": 0.22045028142589118,
+          "HYP": 0.11475922451532207,
+          "MI": 0.2939337085678549,
+          "NORM": 0.5453408380237649,
+          "STTC": 0.31050656660412757
+        },
+        "mean_set_size": 1.4849906191369606,
+        "median_set_size": 1.0,
+        "joint_coverage": 0.7854909318323953,
+        "macro_class_coverage": 0.7749471272990106,
+        "marginal_coverage": 0.7749471272990106
+      },
+      "per_class_f1_tuned": {
+        "class_fnr": {
+          "CD": 0.2793296089385475,
+          "HYP": 0.5226730310262531,
+          "MI": 0.23022432113341207,
+          "NORM": 0.10851063829787233,
+          "STTC": 0.18028534370946825
+        },
+        "class_fpr": {
+          "CD": 0.07614826752618856,
+          "HYP": 0.039582583663188196,
+          "MI": 0.09527860484900043,
+          "NORM": 0.1325503355704698,
+          "STTC": 0.11330861145447053
+        },
+        "class_tpr": {
+          "CD": 0.7206703910614525,
+          "HYP": 0.477326968973747,
+          "MI": 0.7697756788665879,
+          "NORM": 0.8914893617021277,
+          "STTC": 0.8197146562905318
+        },
+        "class_set_pct": {
+          "CD": 0.22045028142589118,
+          "HYP": 0.0969355847404628,
+          "MI": 0.27392120075046905,
+          "NORM": 0.46716697936210133,
+          "STTC": 0.28361475922451534
+        },
+        "mean_set_size": 1.3420888055034397,
+        "median_set_size": 1.0,
+        "joint_coverage": 0.7392120075046904,
+        "macro_class_coverage": 0.7357954113788894,
+        "marginal_coverage": 0.7357954113788894
+      },
+      "uniform_standard_cp": {
+        "class_fnr": {
+          "CD": 0.12849162011173187,
+          "HYP": 0.09785202863961817,
+          "MI": 0.1074380165289256,
+          "NORM": 0.10070921985815606,
+          "STTC": 0.09208819714656291
+        },
+        "class_fpr": {
+          "CD": 0.2634971796937953,
+          "HYP": 0.28427491903562435,
+          "MI": 0.2615908124202467,
+          "NORM": 0.13926174496644295,
+          "STTC": 0.1858261227853317
+        },
+        "class_tpr": {
+          "CD": 0.8715083798882681,
+          "HYP": 0.9021479713603818,
+          "MI": 0.8925619834710744,
+          "NORM": 0.8992907801418439,
+          "STTC": 0.9079118028534371
+        },
+        "class_set_pct": {
+          "CD": 0.399624765478424,
+          "HYP": 0.36522826766729205,
+          "MI": 0.42870544090056284,
+          "NORM": 0.47435897435897434,
+          "STTC": 0.3599124452782989
+        },
+        "mean_set_size": 2.027829893683552,
+        "median_set_size": 2.0,
+        "joint_coverage": 0.8677298311444653,
+        "macro_class_coverage": 0.8946841835430013,
+        "marginal_coverage": 0.8946841835430013
+      }
+    },
+    "empirical_targets_met_crc": 4,
+    "non_floor_guaranteed_targets_met_crc": 4,
+    "targets_met_uniform_cp": 1,
+    "fnr_classes_count": 4
+  },
+  "chapman": {
+    "classes": [
+      "Normal",
+      "AF",
+      "CD",
+      "PAC_PVC",
+      "ST",
+      "Other"
+    ],
+    "class_alphas": {
+      "Normal": 0.15,
+      "AF": 0.05,
+      "CD": 0.1,
+      "PAC_PVC": 0.1,
+      "ST": 0.05,
+      "Other": 0.15
+    },
+    "n_total_retained": 9784,
+    "n_train": 6848,
+    "n_fit": 6163,
+    "n_validation": 685,
+    "n_cal": 1468,
+    "n_test": 1468,
+    "normalization_source": "Chapman fitting partition only",
+    "avg_labels_per_sample": 1.5073589533932952,
+    "multilabel_pct": 0.38798037612428454,
+    "crc_metrics": {
+      "class_fnr": {
+        "Normal": 0.11344922232387922,
+        "AF": 0.0,
+        "CD": 0.0,
+        "PAC_PVC": 0.025974025974025983,
+        "ST": 0.004444444444444473,
+        "Other": 0.08253968253968258
+      },
+      "class_fpr": {
+        "Normal": 0.0026666666666666666,
+        "AF": 0.19223985890652556,
+        "CD": 0.7993920972644377,
+        "PAC_PVC": 0.8957584471603163,
+        "ST": 0.9806918744971842,
+        "Other": 0.47007805724197743
+      },
+      "class_tpr": {
+        "Normal": 0.8865507776761208,
+        "AF": 1.0,
+        "CD": 1.0,
+        "PAC_PVC": 0.974025974025974,
+        "ST": 0.9955555555555555,
+        "Other": 0.9174603174603174
+      },
+      "class_set_pct": {
+        "Normal": 0.6607629427792916,
+        "AF": 0.3760217983651226,
+        "CD": 0.8201634877384196,
+        "PAC_PVC": 0.8998637602179836,
+        "ST": 0.9829700272479565,
+        "Other": 0.5660762942779292
+      },
+      "mean_set_size": 4.305858310626703,
+      "median_set_size": 5.0,
+      "joint_coverage": 0.896457765667575,
+      "macro_class_coverage": 0.9622654374529946,
+      "marginal_coverage": 0.9622654374529946
+    },
+    "crc_bootstrap_ci": {
+      "fnr": {
+        "Normal": [
+          0.09475877192982456,
+          0.13509881556316997
+        ],
+        "AF": [
+          0.0,
+          0.0
+        ],
+        "CD": [
+          0.0,
+          0.0
+        ],
+        "PAC_PVC": [
+          0.0,
+          0.0641025641025641
+        ],
+        "ST": [
+          0.0,
+          0.013961186473680803
+        ],
+        "Other": [
+          0.05218990384615385,
+          0.11386185072020955
+        ]
+      },
+      "fpr": {
+        "Normal": [
+          0.0,
+          0.01026672979797979
+        ],
+        "AF": [
+          0.1719481255234248,
+          0.21604077022375215
+        ],
+        "CD": [
+          0.7792792792792793,
+          0.8192776307796547
+        ],
+        "PAC_PVC": [
+          0.8796329929969239,
+          0.9117156528162167
+        ],
+        "ST": [
+          0.9727639470677837,
+          0.9886114995312475
+        ],
+        "Other": [
+          0.44238829195287616,
+          0.49627448274902486
+        ]
+      }
+    },
+    "crc_calibration_status": {
+      "Normal": {
+        "feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "AF": {
+        "feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "CD": {
+        "feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "PAC_PVC": {
+        "feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "ST": {
+        "feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "Other": {
+        "feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      }
+    },
+    "baselines": {
+      "uniform_standard_cp": {
+        "class_fnr": {
+          "Normal": 0.10612991765782254,
+          "AF": 0.10778443113772451,
+          "CD": 0.08552631578947367,
+          "PAC_PVC": 0.11688311688311692,
+          "ST": 0.08444444444444443,
+          "Other": 0.08571428571428574
+        },
+        "class_fpr": {
+          "Normal": 0.0026666666666666666,
+          "AF": 0.037037037037037035,
+          "CD": 0.21504559270516718,
+          "PAC_PVC": 0.5456506110711719,
+          "ST": 0.45293644408688655,
+          "Other": 0.45446660884648743
+        },
+        "class_tpr": {
+          "Normal": 0.8938700823421775,
+          "AF": 0.8922155688622755,
+          "CD": 0.9144736842105263,
+          "PAC_PVC": 0.8831168831168831,
+          "ST": 0.9155555555555556,
+          "Other": 0.9142857142857143
+        },
+        "class_set_pct": {
+          "Normal": 0.6662125340599455,
+          "AF": 0.23160762942779292,
+          "CD": 0.28746594005449594,
+          "PAC_PVC": 0.5633514986376021,
+          "ST": 0.523841961852861,
+          "Other": 0.553133514986376
+        },
+        "mean_set_size": 2.8256130790190737,
+        "median_set_size": 3.0,
+        "joint_coverage": 0.8569482288828338,
+        "macro_class_coverage": 0.9022529147288555,
+        "marginal_coverage": 0.9022529147288555
+      }
+    },
+    "empirical_targets_met_crc": 5,
+    "non_floor_guaranteed_targets_met_crc": 1,
+    "targets_met_uniform_cp": 2,
+    "fnr_classes_count": 5
+  },
+  "distribution_shift": {
+    "protocol": "train PTB-XL; test Chapman; harmonized labels; Chapman signals transformed with PTB-XL fitting statistics",
+    "harmonized_classes": [
+      "CD",
+      "STTC",
+      "NORM"
+    ],
+    "metrics": {
+      "class_fnr": {
+        "CD": 0.09868421052631582,
+        "STTC": 0.040000000000000036,
+        "NORM": 0.35956084172003655
+      },
+      "class_fpr": {
+        "CD": 0.3860182370820669,
+        "STTC": 0.7425583266291231,
+        "NORM": 0.112
+      },
+      "class_tpr": {
+        "CD": 0.9013157894736842,
+        "STTC": 0.96,
+        "NORM": 0.6404391582799634
+      },
+      "class_set_pct": {
+        "CD": 0.4393732970027248,
+        "STTC": 0.7758855585831063,
+        "NORM": 0.5054495912806539
+      },
+      "mean_set_size": 1.720708446866485,
+      "median_set_size": 2.0,
+      "joint_coverage": 0.717983651226158,
+      "macro_class_coverage": 0.8339183159178826,
+      "marginal_coverage": 0.8339183159178826
+    },
+    "in_distribution_macro_class_coverage": 0.942624543668067,
+    "out_distribution_macro_class_coverage": 0.8339183159178826,
+    "interpretation": "combined covariate and label-definition shift"
+  },
+  "pareto": [
+    {
+      "alpha": 0.02,
+      "mean_set_size": 4.131957473420888,
+      "marginal_coverage": 0.9969973538721775,
+      "class_fnr": {
+        "CD": 0.006983240223463638,
+        "HYP": 0.0,
+        "MI": 0.0011806375442738881,
+        "NORM": 0.004255319148936176,
+        "STTC": 0.0025940337224383825
+      }
+    },
+    {
+      "alpha": 0.05,
+      "mean_set_size": 4.01313320825516,
+      "marginal_coverage": 0.9936416676950657,
+      "class_fnr": {
+        "CD": 0.006983240223463638,
+        "HYP": 0.0,
+        "MI": 0.0011806375442738881,
+        "NORM": 0.018439716312056764,
+        "STTC": 0.005188067444876765
+      }
+    },
+    {
+      "alpha": 0.1,
+      "mean_set_size": 2.440275171982489,
+      "marginal_coverage": 0.937831061700531,
+      "class_fnr": {
+        "CD": 0.07402234636871508,
+        "HYP": 0.05250596658711215,
+        "MI": 0.05667060212514763,
+        "NORM": 0.07446808510638303,
+        "STTC": 0.05317769130998706
+      }
+    },
+    {
+      "alpha": 0.15,
+      "mean_set_size": 2.004377736085053,
+      "marginal_coverage": 0.8905982569133138,
+      "class_fnr": {
+        "CD": 0.12849162011173187,
+        "HYP": 0.08591885441527447,
+        "MI": 0.11216056670602126,
+        "NORM": 0.12056737588652477,
+        "STTC": 0.09987029831387806
+      }
+    },
+    {
+      "alpha": 0.2,
+      "mean_set_size": 1.6919949968730457,
+      "marginal_coverage": 0.8418918397636549,
+      "class_fnr": {
+        "CD": 0.1927374301675978,
+        "HYP": 0.12410501193317425,
+        "MI": 0.15702479338842978,
+        "NORM": 0.17659574468085104,
+        "STTC": 0.1400778210116731
+      }
+    },
+    {
+      "alpha": 0.3,
+      "mean_set_size": 1.3161350844277673,
+      "marginal_coverage": 0.7480678970514955,
+      "class_fnr": {
+        "CD": 0.29469273743016755,
+        "HYP": 0.20286396181384247,
+        "MI": 0.22904368358913818,
+        "NORM": 0.2801418439716312,
+        "STTC": 0.2529182879377432
+      }
+    }
+  ],
+  "combined_summary": {
+    "total_fnr_targets": 9,
+    "empirical_crc_targets_met": 9,
+    "non_floor_guaranteed_crc_targets_met": 5,
+    "uniform_cp_targets_met": 3
+  },
+  "cooccurrence": {
+    "ptbxl_counts": [
+      [
+        4898,
+        787,
+        1794,
+        415,
+        1066
+      ],
+      [
+        787,
+        2649,
+        818,
+        5,
+        1509
+      ],
+      [
+        1794,
+        818,
+        5469,
+        1,
+        1339
+      ],
+      [
+        415,
+        5,
+        1,
+        9514,
+        33
+      ],
+      [
+        1066,
+        1509,
+        1339,
+        33,
+        5235
+      ]
+    ],
+    "ptbxl_conditional": [
+      [
+        1.0,
+        0.1606778276847693,
+        0.36627194773376887,
+        0.0847284605961617,
+        0.217639853001225
+      ],
+      [
+        0.29709324273310683,
+        1.0,
+        0.30879577198943,
+        0.001887504718761797,
+        0.5696489241223103
+      ],
+      [
+        0.32803071859572136,
+        0.14957030535746937,
+        1.0,
+        0.00018284878405558602,
+        0.2448345218504297
+      ],
+      [
+        0.043619928526382176,
+        0.0005255413075467731,
+        0.00010510826150935464,
+        1.0,
+        0.003468572629808703
+      ],
+      [
+        0.20362941738299906,
+        0.2882521489971347,
+        0.25577841451766953,
+        0.006303724928366762,
+        1.0
+      ]
+    ],
+    "chapman_counts": [
+      [
+        7283,
+        0,
+        585,
+        353,
+        814,
+        1266
+      ],
+      [
+        0,
+        2225,
+        347,
+        167,
+        606,
+        763
+      ],
+      [
+        585,
+        347,
+        1040,
+        88,
+        211,
+        239
+      ],
+      [
+        353,
+        167,
+        88,
+        549,
+        155,
+        184
+      ],
+      [
+        814,
+        606,
+        211,
+        155,
+        1526,
+        528
+      ],
+      [
+        1266,
+        763,
+        239,
+        184,
+        528,
+        2125
+      ]
+    ],
+    "chapman_conditional": [
+      [
+        1.0,
+        0.0,
+        0.080324042290265,
+        0.04846903748455307,
+        0.11176712893038583,
+        0.17382946587944528
+      ],
+      [
+        0.0,
+        1.0,
+        0.1559550561797753,
+        0.0750561797752809,
+        0.2723595505617977,
+        0.34292134831460674
+      ],
+      [
+        0.5625,
+        0.33365384615384613,
+        1.0,
+        0.08461538461538462,
+        0.20288461538461539,
+        0.2298076923076923
+      ],
+      [
+        0.6429872495446266,
+        0.30418943533697634,
+        0.16029143897996356,
+        1.0,
+        0.28233151183970856,
+        0.33515482695810567
+      ],
+      [
+        0.5334207077326344,
+        0.39711664482306686,
+        0.1382699868938401,
+        0.10157273918741809,
+        1.0,
+        0.34600262123197906
+      ],
+      [
+        0.595764705882353,
+        0.35905882352941176,
+        0.11247058823529411,
+        0.08658823529411765,
+        0.2484705882352941,
+        1.0
+      ]
+    ],
+    "ptbxl_multilabel_pct": 0.24050869646530765,
+    "chapman_multilabel_pct": 0.38798037612428454
+  },
+  "aggregate_metrics": {
+    "ptbxl": {
+      "Threshold 0.5": {
+        "macro_f1": 0.7136956777273578,
+        "micro_f1": 0.7646454265159301,
+        "samples_f1": 0.7513773489383244,
+        "macro_auroc": 0.9217583275907287,
+        "macro_auprc": 0.8160334604651535
+      },
+      "Threshold 0.3": {
+        "macro_f1": 0.7330871014243947,
+        "micro_f1": 0.7681777378815081,
+        "samples_f1": 0.782889603621311,
+        "macro_auroc": 0.9217583275907287,
+        "macro_auprc": 0.8160334604651535
+      },
+      "Per-class F1-tuned": {
+        "macro_f1": 0.7301491314203463,
+        "micro_f1": 0.7704316972205796,
+        "samples_f1": 0.7708552964650526,
+        "macro_auroc": 0.9217583275907287,
+        "macro_auprc": 0.8160334604651535
+      },
+      "Standard CP": {
+        "macro_f1": 0.6757534796740277,
+        "micro_f1": 0.6998497370398197,
+        "samples_f1": 0.7323461091753775,
+        "macro_auroc": 0.9217583275907287,
+        "macro_auprc": 0.8160334604651535
+      },
+      "Legacy Hoeffding CRC": {
+        "macro_f1": 0.5650243651936386,
+        "micro_f1": 0.5677879714576962,
+        "samples_f1": 0.5846771791893743,
+        "macro_auroc": 0.9217583275907287,
+        "macro_auprc": 0.8160334604651535
+      }
+    },
+    "chapman": {
+      "Standard CP": {
+        "macro_f1": 0.5646866499801984,
+        "micro_f1": 0.6229508196721312,
+        "samples_f1": 0.6820947407119069,
+        "macro_auroc": 0.8955211169930978,
+        "macro_auprc": 0.6549080669515756
+      },
+      "Legacy Hoeffding CRC": {
+        "macro_f1": 0.4662986713918345,
+        "micro_f1": 0.47974638957379356,
+        "samples_f1": 0.4746345313784006,
+        "macro_auroc": 0.8955211169930978,
+        "macro_auprc": 0.6549080669515756
+      }
+    }
+  },
+  "ablations": {
+    "correction_on_off": {
+      "correction_on": {
+        "class_fnr": {
+          "CD": 0.07402234636871508,
+          "HYP": 0.08591885441527447,
+          "MI": 0.0011806375442738881,
+          "NORM": 0.12056737588652477,
+          "STTC": 0.005188067444876765
+        },
+        "class_fpr": {
+          "CD": 0.4218372280419017,
+          "HYP": 0.3047858942065491,
+          "MI": 0.7430880476393025,
+          "NORM": 0.12304250559284116,
+          "STTC": 0.746188710341986
+        },
+        "class_tpr": {
+          "CD": 0.9259776536312849,
+          "HYP": 0.9140811455847255,
+          "MI": 0.9988193624557261,
+          "NORM": 0.8794326241134752,
+          "STTC": 0.9948119325551232
+        },
+        "class_set_pct": {
+          "CD": 0.5347091932457786,
+          "HYP": 0.38461538461538464,
+          "MI": 0.8108192620387742,
+          "NORM": 0.45653533458411505,
+          "STTC": 0.8061288305190745
+        },
+        "mean_set_size": 2.992808005003127,
+        "median_set_size": 3.0,
+        "joint_coverage": 0.9183864915572233,
+        "macro_class_coverage": 0.942624543668067,
+        "marginal_coverage": 0.942624543668067
+      },
+      "correction_off": {
+        "class_fnr": {
+          "CD": 0.12849162011173187,
+          "HYP": 0.13126491646778038,
+          "MI": 0.05430932703659974,
+          "NORM": 0.15957446808510634,
+          "STTC": 0.05188067444876787
+        },
+        "class_fpr": {
+          "CD": 0.2634971796937953,
+          "HYP": 0.21590500179920835,
+          "MI": 0.3738834538494258,
+          "NORM": 0.09228187919463088,
+          "STTC": 0.2843016069221261
+        },
+        "class_tpr": {
+          "CD": 0.8715083798882681,
+          "HYP": 0.8687350835322196,
+          "MI": 0.9456906729634003,
+          "NORM": 0.8404255319148937,
+          "STTC": 0.9481193255512321
+        },
+        "class_set_pct": {
+          "CD": 0.399624765478424,
+          "HYP": 0.30143839899937463,
+          "MI": 0.525328330206379,
+          "NORM": 0.42213883677298314,
+          "STTC": 0.4443402126328956
+        },
+        "mean_set_size": 2.092870544090056,
+        "median_set_size": 2.0,
+        "joint_coverage": 0.8605378361475923,
+        "macro_class_coverage": 0.8948957987700027,
+        "marginal_coverage": 0.8948957987700027
+      }
+    },
+    "calibration_size_sweep": [
+      {
+        "fraction": 0.1,
+        "n_cal": 314,
+        "mean_set_size": 3.6497811131957474,
+        "marginal_coverage": 0.9804768316146703,
+        "class_fnr": {
+          "CD": 0.009776536312849138,
+          "HYP": 0.007159904534606243,
+          "MI": 0.04250295159386064,
+          "NORM": 0.03687943262411353,
+          "STTC": 0.0012970168612191912
+        },
+        "class_fpr": {
+          "CD": 0.8460918614020951,
+          "HYP": 0.6840590140338251,
+          "MI": 0.4266269672479796,
+          "NORM": 0.2611856823266219,
+          "STTC": 0.880510918829831
+        }
+      },
+      {
+        "fraction": 0.25,
+        "n_cal": 786,
+        "mean_set_size": 3.8186366479049405,
+        "marginal_coverage": 0.9804273305718176,
+        "class_fnr": {
+          "CD": 0.006983240223463638,
+          "HYP": 0.011933174224343701,
+          "MI": 0.0,
+          "NORM": 0.07375886524822695,
+          "STTC": 0.005188067444876765
+        },
+        "class_fpr": {
+          "CD": 0.8718775181305399,
+          "HYP": 0.6340410219503418,
+          "MI": 0.8881327094853254,
+          "NORM": 0.19239373601789708,
+          "STTC": 0.7453646477132262
+        }
+      },
+      {
+        "fraction": 0.5,
+        "n_cal": 1572,
+        "mean_set_size": 3.247967479674797,
+        "marginal_coverage": 0.9548592271783363,
+        "class_fnr": {
+          "CD": 0.03631284916201116,
+          "HYP": 0.06682577565632464,
+          "MI": 0.00708382526564344,
+          "NORM": 0.11418439716312057,
+          "STTC": 0.0012970168612191912
+        },
+        "class_fpr": {
+          "CD": 0.6116035455278002,
+          "HYP": 0.3458078445483987,
+          "MI": 0.6784347086346235,
+          "NORM": 0.13143176733780762,
+          "STTC": 0.880510918829831
+        }
+      },
+      {
+        "fraction": 0.75,
+        "n_cal": 2358,
+        "mean_set_size": 3.040650406504065,
+        "marginal_coverage": 0.9456582880384454,
+        "class_fnr": {
+          "CD": 0.07402234636871508,
+          "HYP": 0.08114558472553701,
+          "MI": 0.0011806375442738881,
+          "NORM": 0.1127659574468085,
+          "STTC": 0.0025940337224383825
+        },
+        "class_fpr": {
+          "CD": 0.42143432715551976,
+          "HYP": 0.3130622526088521,
+          "MI": 0.7430880476393025,
+          "NORM": 0.1325503355704698,
+          "STTC": 0.7869798104655954
+        }
+      },
+      {
+        "fraction": 1.0,
+        "n_cal": 3144,
+        "mean_set_size": 2.992808005003127,
+        "marginal_coverage": 0.942624543668067,
+        "class_fnr": {
+          "CD": 0.07402234636871508,
+          "HYP": 0.08591885441527447,
+          "MI": 0.0011806375442738881,
+          "NORM": 0.12056737588652477,
+          "STTC": 0.005188067444876765
+        },
+        "class_fpr": {
+          "CD": 0.4218372280419017,
+          "HYP": 0.3047858942065491,
+          "MI": 0.7430880476393025,
+          "NORM": 0.12304250559284116,
+          "STTC": 0.746188710341986
+        }
+      }
+    ]
+  },
+  "subclass_analysis": {
+    "subclasses": [
+      "AMI",
+      "CLBBB",
+      "CRBBB",
+      "ILBBB",
+      "IMI",
+      "IRBBB",
+      "ISCA",
+      "ISCI",
+      "ISC_",
+      "IVCD",
+      "LAFB/LPFB",
+      "LAO/LAE",
+      "LMI",
+      "LVH",
+      "NORM",
+      "NST_",
+      "PMI",
+      "RAO/RAE",
+      "RVH",
+      "SEHYP",
+      "STTC",
+      "WPW",
+      "_AVB"
+    ],
+    "split": {
+      "n_train": 14972,
+      "n_fit": 13500,
+      "n_validation": 1472,
+      "n_cal": 3218,
+      "n_test": 3198,
+      "patient_disjoint": true
+    },
+    "feasibility": {
+      "AMI": {
+        "n_pos_cal": 441,
+        "correction": 0.058279686444781334,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "CLBBB": {
+        "n_pos_cal": 96,
+        "correction": 0.12491105738922274,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "CRBBB": {
+        "n_pos_cal": 70,
+        "correction": 0.14628085202186508,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "ILBBB": {
+        "n_pos_cal": 8,
+        "correction": null,
+        "practical_feasible": false,
+        "floor_active": false,
+        "guarantee_valid": false,
+        "status": "infeasible: n_pos < 30"
+      },
+      "IMI": {
+        "n_pos_cal": 539,
+        "correction": 0.05271595986460945,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "IRBBB": {
+        "n_pos_cal": 170,
+        "correction": 0.09386680603471492,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "ISCA": {
+        "n_pos_cal": 141,
+        "correction": 0.10306873478711663,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "ISCI": {
+        "n_pos_cal": 69,
+        "correction": 0.14733704517474897,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "ISC_": {
+        "n_pos_cal": 173,
+        "correction": 0.0930493727099583,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "IVCD": {
+        "n_pos_cal": 125,
+        "correction": 0.10946656610223945,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "LAFB/LPFB": {
+        "n_pos_cal": 251,
+        "correction": 0.07725020498630586,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "LAO/LAE": {
+        "n_pos_cal": 70,
+        "correction": 0.14628085202186508,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "LMI": {
+        "n_pos_cal": 39,
+        "correction": 0.19597659048958616,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "LVH": {
+        "n_pos_cal": 315,
+        "correction": 0.06895745494827112,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "NORM": {
+        "n_pos_cal": 1425,
+        "correction": 0.03242119879140152,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "NST_": {
+        "n_pos_cal": 102,
+        "correction": 0.12118152551137759,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      },
+      "PMI": {
+        "n_pos_cal": 1,
+        "correction": null,
+        "practical_feasible": false,
+        "floor_active": false,
+        "guarantee_valid": false,
+        "status": "infeasible: n_pos < 30"
+      },
+      "RAO/RAE": {
+        "n_pos_cal": 14,
+        "correction": null,
+        "practical_feasible": false,
+        "floor_active": false,
+        "guarantee_valid": false,
+        "status": "infeasible: n_pos < 30"
+      },
+      "RVH": {
+        "n_pos_cal": 15,
+        "correction": null,
+        "practical_feasible": false,
+        "floor_active": false,
+        "guarantee_valid": false,
+        "status": "infeasible: n_pos < 30"
+      },
+      "SEHYP": {
+        "n_pos_cal": 6,
+        "correction": null,
+        "practical_feasible": false,
+        "floor_active": false,
+        "guarantee_valid": false,
+        "status": "infeasible: n_pos < 30"
+      },
+      "STTC": {
+        "n_pos_cal": 299,
+        "correction": 0.07077842709278782,
+        "practical_feasible": true,
+        "floor_active": false,
+        "guarantee_valid": true,
+        "status": "non-vacuous Hoeffding bound"
+      },
+      "WPW": {
+        "n_pos_cal": 11,
+        "correction": null,
+        "practical_feasible": false,
+        "floor_active": false,
+        "guarantee_valid": false,
+        "status": "infeasible: n_pos < 30"
+      },
+      "_AVB": {
+        "n_pos_cal": 124,
+        "correction": 0.10990707720237726,
+        "practical_feasible": true,
+        "floor_active": true,
+        "guarantee_valid": false,
+        "status": "legacy floor active: empirical only"
+      }
+    },
+    "metrics": {
+      "class_fnr": {
+        "AMI": 0.031180400890868598,
+        "CLBBB": 0.0,
+        "CRBBB": 0.07407407407407407,
+        "ILBBB": 0.0,
+        "IMI": 0.05769230769230771,
+        "IRBBB": 0.0,
+        "ISCA": 0.021582733812949617,
+        "ISCI": 0.0,
+        "ISC_": 0.02197802197802201,
+        "IVCD": 0.024390243902439046,
+        "LAFB/LPFB": 0.026819923371647514,
+        "LAO/LAE": 0.0,
+        "LMI": 0.0,
+        "LVH": 0.032154340836012874,
+        "NORM": 0.0652482269503546,
+        "NST_": 0.0,
+        "PMI": 0.0,
+        "RAO/RAE": 0.0,
+        "RVH": 0.0,
+        "SEHYP": 0.0,
+        "STTC": 0.019718309859154903,
+        "WPW": 0.0,
+        "_AVB": 0.02564102564102566
+      },
+      "class_fpr": {
+        "AMI": 0.336485994907239,
+        "CLBBB": 0.0663018989378822,
+        "CRBBB": 0.016041065126724416,
+        "ILBBB": 1.0,
+        "IMI": 0.2783882783882784,
+        "IRBBB": 0.9787375415282392,
+        "ISCA": 0.3739784243216738,
+        "ISCI": 0.8273885350318472,
+        "ISC_": 0.3541114058355438,
+        "IVCD": 0.927479674796748,
+        "LAFB/LPFB": 0.1647940074906367,
+        "LAO/LAE": 0.91744,
+        "LMI": 0.7174944637772857,
+        "LVH": 0.2774506408036024,
+        "NORM": 0.20078299776286354,
+        "NST_": 0.9153421991566656,
+        "PMI": 1.0,
+        "RAO/RAE": 1.0,
+        "RVH": 1.0,
+        "SEHYP": 1.0,
+        "STTC": 0.5575096728807598,
+        "WPW": 1.0,
+        "_AVB": 0.8286270691333982
+      },
+      "class_tpr": {
+        "AMI": 0.9688195991091314,
+        "CLBBB": 1.0,
+        "CRBBB": 0.9259259259259259,
+        "ILBBB": 1.0,
+        "IMI": 0.9423076923076923,
+        "IRBBB": 1.0,
+        "ISCA": 0.9784172661870504,
+        "ISCI": 1.0,
+        "ISC_": 0.978021978021978,
+        "IVCD": 0.975609756097561,
+        "LAFB/LPFB": 0.9731800766283525,
+        "LAO/LAE": 1.0,
+        "LMI": 1.0,
+        "LVH": 0.9678456591639871,
+        "NORM": 0.9347517730496454,
+        "NST_": 1.0,
+        "PMI": 1.0,
+        "RAO/RAE": 1.0,
+        "RVH": 1.0,
+        "SEHYP": 1.0,
+        "STTC": 0.9802816901408451,
+        "WPW": 1.0,
+        "_AVB": 0.9743589743589743
+      },
+      "class_set_pct": {
+        "AMI": 0.4252657911194497,
+        "CLBBB": 0.09287054409005628,
+        "CRBBB": 0.03908692933083177,
+        "ILBBB": 1.0,
+        "IMI": 0.37554721701063165,
+        "IRBBB": 0.9799874921826142,
+        "ISCA": 0.4002501563477173,
+        "ISCI": 0.8305190744215134,
+        "ISC_": 0.3896185115697311,
+        "IVCD": 0.9293308317698562,
+        "LAFB/LPFB": 0.23076923076923078,
+        "LAO/LAE": 0.9193245778611632,
+        "LMI": 0.7207629768605378,
+        "LVH": 0.3445903689806129,
+        "NORM": 0.524390243902439,
+        "NST_": 0.9183864915572233,
+        "PMI": 1.0,
+        "RAO/RAE": 1.0,
+        "RVH": 1.0,
+        "SEHYP": 1.0,
+        "STTC": 0.6044402751719825,
+        "WPW": 1.0,
+        "_AVB": 0.8339587242026266
+      },
+      "mean_set_size": 15.559099437148218,
+      "median_set_size": 16.0,
+      "joint_coverage": 0.948405253283302,
+      "macro_class_coverage": 0.9825878430865715,
+      "marginal_coverage": 0.9825878430865715
+    },
+    "observed_targets_met": 23,
+    "non_floor_guaranteed_targets_met": 8
+  },
+  "calibration_subsample_sensitivity": {
+    "description": "Fixed model; distinct 80% calibration subsets",
+    "seeds": [
+      42,
+      123,
+      2024
+    ],
+    "per_seed": [
+      {
+        "seed": 42,
+        "calibration_fraction": 0.8,
+        "n_calibration_records": 2515,
+        "class_fnr": {
+          "CD": 0.06564245810055869,
+          "HYP": 0.08114558472553701,
+          "MI": 0.00708382526564344,
+          "NORM": 0.11418439716312057,
+          "STTC": 0.005188067444876765
+        },
+        "class_fpr": {
+          "CD": 0.45044319097502017,
+          "HYP": 0.3130622526088521,
+          "MI": 0.6784347086346235,
+          "NORM": 0.13143176733780762,
+          "STTC": 0.7457766790276061
+        },
+        "mean_set_size": 2.982801751094434,
+        "macro_class_coverage": 0.9453511334600527,
+        "calibration_status": {
+          "CD": {
+            "n_cal": 639,
+            "alpha_target": 0.1,
+            "alpha_effective": 0.0515843159574312,
+            "correction": 0.0484156840425688,
+            "threshold": 0.9256866574287415,
+            "q_level": 0.9499217527386542,
+            "q_level_raw": 0.9499217527386542,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "HYP": {
+            "n_cal": 306,
+            "alpha_target": 0.15,
+            "alpha_effective": 0.08003581362519664,
+            "correction": 0.06996418637480335,
+            "threshold": 0.9519250392913818,
+            "q_level": 0.9248366013071896,
+            "q_level_raw": 0.9248366013071896,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "MI": {
+            "n_cal": 599,
+            "alpha_target": 0.05,
+            "alpha_effective": 0.005,
+            "correction": 0.05000611209348482,
+            "threshold": 0.9865636825561523,
+            "q_level": 0.996661101836394,
+            "q_level_raw": 0.996661101836394,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": true,
+            "guarantee_valid": false,
+            "status": "legacy floor active: empirical only"
+          },
+          "NORM": {
+            "n_cal": 1136,
+            "alpha_target": 0.15,
+            "alpha_effective": 0.1136882369680734,
+            "correction": 0.036311763031926604,
+            "threshold": 0.43874695897102356,
+            "q_level": 0.8873239436619719,
+            "q_level_raw": 0.8873239436619719,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "STTC": {
+            "n_cal": 608,
+            "alpha_target": 0.05,
+            "alpha_effective": 0.005,
+            "correction": 0.04963462118017025,
+            "threshold": 0.9963330626487732,
+            "q_level": 0.9967105263157895,
+            "q_level_raw": 0.9967105263157895,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": true,
+            "guarantee_valid": false,
+            "status": "legacy floor active: empirical only"
+          }
+        }
+      },
+      {
+        "seed": 123,
+        "calibration_fraction": 0.8,
+        "n_calibration_records": 2515,
+        "class_fnr": {
+          "CD": 0.06564245810055869,
+          "HYP": 0.07637231503579955,
+          "MI": 0.0011806375442738881,
+          "NORM": 0.10992907801418439,
+          "STTC": 0.005188067444876765
+        },
+        "class_fpr": {
+          "CD": 0.45044319097502017,
+          "HYP": 0.3227779776898165,
+          "MI": 0.7430880476393025,
+          "NORM": 0.1325503355704698,
+          "STTC": 0.746188710341986
+        },
+        "mean_set_size": 3.0437773608505316,
+        "macro_class_coverage": 0.9483374887720613,
+        "calibration_status": {
+          "CD": {
+            "n_cal": 626,
+            "alpha_target": 0.1,
+            "alpha_effective": 0.051084180401510144,
+            "correction": 0.04891581959848986,
+            "threshold": 0.9256837964057922,
+            "q_level": 0.950479233226837,
+            "q_level_raw": 0.950479233226837,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "HYP": {
+            "n_cal": 313,
+            "alpha_target": 0.15,
+            "alpha_effective": 0.08082258450921999,
+            "correction": 0.06917741549078,
+            "threshold": 0.9547682404518127,
+            "q_level": 0.9233226837060703,
+            "q_level_raw": 0.9233226837060703,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "MI": {
+            "n_cal": 613,
+            "alpha_target": 0.05,
+            "alpha_effective": 0.005,
+            "correction": 0.04943178166714123,
+            "threshold": 0.9911463856697083,
+            "q_level": 0.9967373572593801,
+            "q_level_raw": 0.9967373572593801,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": true,
+            "guarantee_valid": false,
+            "status": "legacy floor active: empirical only"
+          },
+          "NORM": {
+            "n_cal": 1125,
+            "alpha_target": 0.15,
+            "alpha_effective": 0.11351114463258685,
+            "correction": 0.03648885536741315,
+            "threshold": 0.4458979666233063,
+            "q_level": 0.888,
+            "q_level_raw": 0.888,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "STTC": {
+            "n_cal": 619,
+            "alpha_target": 0.05,
+            "alpha_effective": 0.005,
+            "correction": 0.049191625841717476,
+            "threshold": 0.9963370561599731,
+            "q_level": 0.9967689822294022,
+            "q_level_raw": 0.9967689822294022,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": true,
+            "guarantee_valid": false,
+            "status": "legacy floor active: empirical only"
+          }
+        }
+      },
+      {
+        "seed": 2024,
+        "calibration_fraction": 0.8,
+        "n_calibration_records": 2515,
+        "class_fnr": {
+          "CD": 0.07122905027932958,
+          "HYP": 0.07875894988066823,
+          "MI": 0.008264462809917328,
+          "NORM": 0.11843971631205674,
+          "STTC": 0.005188067444876765
+        },
+        "class_fpr": {
+          "CD": 0.4375503626107977,
+          "HYP": 0.31342209427851747,
+          "MI": 0.6643981284559762,
+          "NORM": 0.12527964205816555,
+          "STTC": 0.7457766790276061
+        },
+        "mean_set_size": 2.9562226391494684,
+        "macro_class_coverage": 0.9436239506546305,
+        "calibration_status": {
+          "CD": {
+            "n_cal": 624,
+            "alpha_target": 0.1,
+            "alpha_effective": 0.05100585237760347,
+            "correction": 0.04899414762239654,
+            "threshold": 0.9234613180160522,
+            "q_level": 0.9519230769230769,
+            "q_level_raw": 0.9519230769230769,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "HYP": {
+            "n_cal": 308,
+            "alpha_target": 0.15,
+            "alpha_effective": 0.0802633400370906,
+            "correction": 0.0697366599629094,
+            "threshold": 0.9522181153297424,
+            "q_level": 0.9253246753246753,
+            "q_level_raw": 0.9253246753246753,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "MI": {
+            "n_cal": 613,
+            "alpha_target": 0.05,
+            "alpha_effective": 0.005,
+            "correction": 0.04943178166714123,
+            "threshold": 0.985564112663269,
+            "q_level": 0.9967373572593801,
+            "q_level_raw": 0.9967373572593801,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": true,
+            "guarantee_valid": false,
+            "status": "legacy floor active: empirical only"
+          },
+          "NORM": {
+            "n_cal": 1121,
+            "alpha_target": 0.15,
+            "alpha_effective": 0.1134461020580294,
+            "correction": 0.0365538979419706,
+            "threshold": 0.4278969168663025,
+            "q_level": 0.8876003568242641,
+            "q_level_raw": 0.8876003568242641,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": false,
+            "guarantee_valid": true,
+            "status": "non-vacuous Hoeffding bound"
+          },
+          "STTC": {
+            "n_cal": 621,
+            "alpha_target": 0.05,
+            "alpha_effective": 0.005,
+            "correction": 0.04911234839158298,
+            "threshold": 0.9963330030441284,
+            "q_level": 0.9967793880837359,
+            "q_level_raw": 0.9967793880837359,
+            "vacuous": false,
+            "feasible": true,
+            "floor_active": true,
+            "guarantee_valid": false,
+            "status": "legacy floor active: empirical only"
+          }
+        }
+      }
+    ]
+  }
+}
